@@ -1,38 +1,142 @@
-# QwenPulse AI: Production-Ready Local LLM Pipeline
+# QwenPulse-AI
 
-A highly optimized, local AI chat application leveraging cutting-edge open-source models running entirely on Apple Silicon. This project demonstrates a production-grade AI engineering workflow, utilizing a high-performance local inference engine coupled with a reactive, streaming user interface.
+A decoupled, full-stack local generative AI application featuring a highly interactive chat interface powered by local inference.
 
-![Python](https://img.shields.io/badge/python-3.11+-blue.svg)
-![Streamlit](https://img.shields.io/badge/frontend-Streamlit-FF4B4B.svg)
-![Ollama](https://img.shields.io/badge/inference-Ollama-000000.svg)
-![Hardware](https://img.shields.io/badge/hardware-Apple%20M4-orange.svg)
+This project serves as an architectural implementation blueprint, mirroring enterprise-grade AI deployment patterns while remaining lightweight and fully local.
 
 ---
 
-## 🏗️ Architecture Topology
+## 🏗️ System Architecture
 
-This project is built using a decoupled client-server topology that mirrors enterprise cloud deployment strategies (such as vLLM + Docker clusters).
+The application implements a **decoupled architectural pattern**, separating presentation, routing, inference, and compute layers.
 
-## 📝 Attribution & Engineering Scope
+```text
++---------------------------+
+|  Presentation Layer       |
+|  (Streamlit Frontend)     |
++---------------------------+
+            |
+            | Asynchronous HTTP Requests
+            v
++---------------------------+
+|  REST API Gateway         |
+|  (OpenAI-Compatible Spec) |
++---------------------------+
+            |
+            | Internal Model Routing
+            v
++---------------------------+
+|  Inference Serving Engine |
+|  (Ollama Orchestration)   |
++---------------------------+
+            |
+            | Hardware Acceleration
+            v
++---------------------------+
+|  Compute Environment      |
+|  (Apple Silicon M4 Core)  |
++---------------------------+
+```
 
-* **UI Layer:** The `app.py` frontend utilizes a standardized, boilerplate Streamlit chat interface pattern. No claim is made to the invention or unique design of the UI wrapper components.
-* **Engineering Focus:** The core technical contribution of this repository lies in the architecture orchestration—specifically configuring the local `qwen3.5:9b` model context window, optimizing token throughput via native Apple Silicon hardware layers, and establishing the REST API bridge between the decoupled presentation and inference environments.
+### Components
+
+1. **Presentation Layer (Streamlit)**  
+   A reactive Python interface that manages chat interactions and real-time token streaming.
+
+2. **REST API Gateway**  
+   Standardized routing utilizing the OpenAI-compatible API specification.
+
+3. **Inference Serving Engine (Ollama)**  
+   A lightweight background service managing local model execution and orchestration.
+
+4. **Compute Layer (Apple Silicon)**  
+   Optimized for unified memory architecture and Metal acceleration.
+
+---
 
 ## ⚡ Tech Stack
 
-* **Frontend:** Streamlit (Python-based reactive UI framework with token-streaming capabilities)
-* **Inference Engine:** Ollama CLI (Local serving layer managing KV caching and batching)
-* **Model LLM:** Qwen 3.5 9B (Advanced hybrid Gated Delta Network model optimized for complex reasoning)
-* **Compute Environment:** Apple Silicon M4 Architecture (Shared Unified Memory)
+- **Frontend UI:** Streamlit (Reactive Python-based UI with active token streaming)
+- **Inference Engine:** Ollama CLI (Local model hosting and request orchestration)
+- **Model Architecture:** Qwen 3.5 9B
+- **Target Hardware:** Apple Silicon M4 Architecture (Unified Memory + Metal Acceleration)
 
 ---
 
-## 🚀 Getting Started
+# 🚀 Getting Started & Deployment
 
-### 1. Prerequisites & Engine Setup
-Ensure you have [Ollama](https://ollama.com) installed on your Mac. Download and initialize the model via your terminal:
+## 1. Prerequisites & Engine Initialization
+
+Ensure you have [Ollama](https://ollama.com) installed on your system.
+
+Pull and initialize the model:
 
 ```bash
-# Pull and boot the Qwen 3.5 9B parameter model
 ollama run qwen3.5:9b
+```
 
+---
+
+## 2. Application Installation & Dependencies
+
+Clone the repository:
+
+```bash
+git clone https://github.com/nerdsuryansh/QwenPulse-AI.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd QwenPulse-AI
+```
+
+Create and activate a virtual environment:
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+Install required dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## 3. Launching the Local Frontend Gateway
+
+Start the Streamlit application:
+
+```bash
+streamlit run src/app.py
+```
+
+Once launched, open:
+
+```text
+http://localhost:8501
+```
+
+in your browser to interact with the application.
+
+---
+
+## 📁 Project Structure
+
+```text
+QwenPulse-AI/
+├── .gitignore          # Prevents tracking of environments and cache
+├── README.md           # System documentation and deployment guide
+├── requirements.txt    # Project dependency configuration
+└── src/
+    └── app.py          # Streamlit application and API connection logic
+```
+
+---
+
+## 🛡️ License
+
+This project is open-source and available under the **MIT License**.
