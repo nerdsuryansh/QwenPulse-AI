@@ -4,6 +4,8 @@ A decoupled, full-stack local generative AI application featuring a highly inter
 
 This project serves as an architectural implementation blueprint, mirroring enterprise-grade AI deployment patterns while remaining lightweight and fully local.
 
+<img width="800" height="502" alt="ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/9829f319-e6da-4221-92d5-13c15b7ed912" />
+
 ---
 
 ## 🏗️ System Architecture
