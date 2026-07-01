@@ -61,8 +61,7 @@ The application implements a **decoupled architectural pattern**, separating pre
 
 - **Frontend UI:** Streamlit (Reactive Python-based UI with active token streaming)
 - **Inference Engine:** Ollama CLI (Local model hosting and request orchestration)
-- **Model Architecture:** Qwen 3.5 9B
-- **Target Hardware:** Apple Silicon M4 Architecture (Unified Memory + Metal Acceleration)
+- **Model Architecture:** Qwen 3.5 9B 
 
 ---
 
